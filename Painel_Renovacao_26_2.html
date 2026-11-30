@@ -139,6 +139,16 @@ summary.state-row .muted{font-size:15px!important}
 .modality-metric small{display:block;font-size:9px;color:#8a8577;white-space:normal}
 .modality-name{font-style:normal;font-weight:800}
 .modality-foot{font-size:9px;color:#928b75;margin-top:7px}
+.modality-chart-wrap{margin-top:12px;padding:12px 14px 8px;background:#fff;border:1px solid #eee4b4;border-radius:10px}
+.modality-chart-title{font-size:12px;font-weight:900;color:#6b5c1a;letter-spacing:.05em;margin-bottom:6px}
+.modality-chart{height:145px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(35px,12vw,110px);border-bottom:1px solid #e9e2c7;padding:0 15px;position:relative}
+.modality-chart-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:76px}
+.modality-chart-value{font-size:13px;font-weight:900;color:#252525;font-variant-numeric:tabular-nums}
+.modality-chart-bar{width:54px;min-height:3px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#ffe65a,#e0bd00);transition:height .25s ease}
+.modality-chart-bar.renewed{background:linear-gradient(180deg,#8bc9ad,#16845b)}
+.modality-chart-label{font-size:12px;font-weight:800;color:#5d5846;padding-bottom:7px}
+.modality-chart-note{font-size:10px;color:#888;margin-top:6px;text-align:center}
+@media(max-width:560px){.modality-chart{gap:35px}.modality-chart-bar{width:44px}}
 /* Tipografia ampliada para acompanhar os demais indicadores */
 .modality-heading{font-size:16px}
 .modality-subtitle{font-size:12px}
@@ -293,6 +303,7 @@ body{font-size:16px!important}
     <div class="modality-metric"><span>% DE ATINGIMENTO</span><b id="modalityPercent">—</b><small>Renovados ÷ Meta</small></div>
     <div class="modality-metric"><span>GAP PARA META</span><b id="modalityGap">—</b><small>Meta menos renovados</small></div>
   </div>
+  <div class="modality-chart-wrap"><div class="modality-chart-title">META x RENOVADOS</div><div id="modalityChart" class="modality-chart" role="img" aria-label="Gráfico de colunas comparando meta e renovados"></div></div>
   <div class="modality-foot" id="modalityFoot">Base por modalidade — 54 polos</div></section>
 </div>
 <section class="panel filters">
@@ -501,6 +512,8 @@ function renderModality(){
  $('modalityPercent').textContent=pc(totals.meta?totals.renovados/totals.meta:0);
  $('modalityGap').textContent=(gap>0?'-':gap<0?'+':'')+f(Math.abs(gap));
  $('modalityGap').style.color=gap>0?'#c43b32':'#16845b';
+ const renewedHeight=totals.meta?Math.max(3,totals.renovados/totals.meta*100):0;
+ $('modalityChart').innerHTML='<div class="modality-chart-col"><div class="modality-chart-value">'+f(totals.meta)+'</div><div class="modality-chart-bar" style="height:100%"></div><div class="modality-chart-label">META</div></div><div class="modality-chart-col"><div class="modality-chart-value">'+f(totals.renovados)+'</div><div class="modality-chart-bar renewed" style="height:'+renewedHeight+'%"></div><div class="modality-chart-label">RENOVADOS</div></div>';
  $('modalityFoot').textContent=activeOperation==='OPERAÇÃO II'?'Consolidado de 50 polos • Base enviada em BASE VETERANOS OP II.csv':'Consolidado de 54 polos • Base enviada em BASE VETERANOS.csv';
 }
 document.querySelectorAll('.modality-btn').forEach(btn=>btn.addEventListener('click',()=>{
